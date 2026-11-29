@@ -27,7 +27,7 @@
 //! |-------------|---------------|
 //! | 1.x         | 1.x           |
 //! | 2.x         | 2.x, 1.x^     |
-//! | 3.x         | 3.x, 2.19+    |
+//! | 3.x         | 3.x, 2.x    |
 //! - ^: With the exception of some previously deprecated APIs
 //!
 //! A major version of the client is compatible with the same major version of OpenSearch,

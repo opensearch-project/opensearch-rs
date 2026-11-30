@@ -75,7 +75,7 @@ impl Comparison {
         tokens: &mut TokenStream,
     ) {
         tokens.append_all(quote! {
-            crate::assert_comparison!(&json#expr, #op #t);
+            crate::assert_comparison!(&json #expr, #op #t);
         });
     }
 }
@@ -105,7 +105,7 @@ impl ToTokens for Comparison {
                                 .trim_end_matches('}');
                             let ident = syn::Ident::new(s, Span::call_site());
                             tokens.append_all(quote! {
-                                crate::assert_comparison_from_set_value!(&json#expr, #op #ident);
+                                crate::assert_comparison_from_set_value!(&json #expr, #op #ident);
                             });
                         }
                         _ => panic!("Expected i64 or f64 but found {:?}", &self.value),

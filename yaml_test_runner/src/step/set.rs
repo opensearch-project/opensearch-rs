@@ -73,7 +73,7 @@ impl ToTokens for Set {
         let ident = &self.ident;
         let expr = self.expr.expression();
         tokens.append_all(quote! {
-            let #ident = json#expr.clone();
+            let #ident = json #expr.clone();
         });
     }
 }

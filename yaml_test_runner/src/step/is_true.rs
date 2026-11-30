@@ -68,7 +68,7 @@ impl ToTokens for IsTrue {
         } else {
             let expr = self.expr.expression();
             tokens.append_all(quote! {
-                crate::assert_is_true!(&json#expr);
+                crate::assert_is_true!(&json #expr);
             });
         }
     }

@@ -80,7 +80,7 @@ impl ToTokens for Length {
         } else {
             let expr = self.expr.expression();
             tokens.append_all(quote! {
-                crate::assert_length!(&json#expr, #len);
+                crate::assert_length!(&json #expr, #len);
             });
         }
     }

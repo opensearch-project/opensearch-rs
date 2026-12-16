@@ -25,6 +25,11 @@ jobs:
           - "--no-default-features --features rustls-tls --package opensearch --test cert"
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install unzip --version 6.0.0.20250209 -y --no-progress
+
       - name: Checkout Rust Client
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:

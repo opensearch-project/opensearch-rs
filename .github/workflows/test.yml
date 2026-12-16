@@ -29,6 +29,11 @@ jobs:
           - "--features _test-arbitrary-precision --package opensearch --lib --test types_roundtrip --test typed_client"
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco install unzip --version 6.0.0.20250209 -y --no-progress
+
       - name: Checkout Rust Client
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

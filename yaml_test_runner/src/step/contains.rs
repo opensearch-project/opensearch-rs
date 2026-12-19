@@ -71,7 +71,7 @@ impl ToTokens for Contains {
                     let f = n.as_f64().unwrap();
                     tokens.append_all(quote! {
                         {
-                            let expr = &json#expr;
+                            let expr = &json #expr;
                             crate::assert_contains!(expr, json!(#f));
                         }
                     });
@@ -79,7 +79,7 @@ impl ToTokens for Contains {
                     let u = n.as_u64().unwrap();
                     tokens.append_all(quote! {
                         {
-                            let expr = &json#expr;
+                            let expr = &json #expr;
                             crate::assert_contains!(expr, json!(#u));
                         }
                     });
@@ -87,7 +87,7 @@ impl ToTokens for Contains {
                     let i = n.as_i64().unwrap();
                     tokens.append_all(quote! {
                         {
-                            let expr = &json#expr;
+                            let expr = &json #expr;
                             crate::assert_contains!(expr, json!(#i));
                         }
                     });
@@ -96,7 +96,7 @@ impl ToTokens for Contains {
             Value::String(s) => {
                 tokens.append_all(quote! {
                     {
-                        let expr = &json#expr;
+                        let expr = &json #expr;
                         crate::assert_contains!(expr, json!(#s));
                     }
                 });
@@ -104,7 +104,7 @@ impl ToTokens for Contains {
             Value::Bool(b) => {
                 tokens.append_all(quote! {
                     {
-                        let expr = &json#expr;
+                        let expr = &json #expr;
                         crate::assert_contains!(expr, json!(#b));
                     }
                 });
@@ -114,7 +114,7 @@ impl ToTokens for Contains {
 
                 tokens.append_all(quote! {
                     {
-                        let expr = &json#expr;
+                        let expr = &json #expr;
                         crate::assert_contains!(expr, json!(#json));
                     }
                 });

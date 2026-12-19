@@ -1,7 +1,7 @@
 [package]
 name = "opensearch"
 version = "3.0.0"
-edition = "2018"
+edition = "2021"
 authors = ["Elastic and Contributors", "OpenSearch Contributors"]
 description = "Official OpenSearch Rust client"
 repository = "https://github.com/opensearch-project/opensearch-rs"

@@ -21,6 +21,7 @@ Inspired from [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## [3.0.0]
 
 ### ⚠️ Breaking Changes ⚠️
+- Rust edition requirements have been lifted to `2021`.
 - Internalized the `BuildError` type, consolidating on the `Error` type ([#228](https://github.com/opensearch-project/opensearch-rs/pull/228))
 - Regenerated the client from the [opensearch-api-specification](https://github.com/opensearch-project/opensearch-api-specification) OpenAPI document, removing APIs that no longer exist in OpenSearch: `indices.unfreeze`, `indices.reload_search_analyzers`, `indices.migrate_to_data_stream`, `indices.promote_data_stream`, `snapshot.get_features` and the `text_structure` namespace
 - Some URL part and query parameter types changed to match the OpenAPI specification (e.g. `IndicesGetIndexTemplateParts::Name` now takes a single `&str`)
@@ -80,6 +81,7 @@ Inspired from [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Changed
 - Generated the types of the union query parameters from the specification: `slices` takes `types::common::Slices`, `wait_for_active_shards` takes `types::common::WaitForActiveShards` and `wait_for_nodes` takes `types::cluster_common::WaitForNodes`, through `impl Into<..>` so that numbers, typed values and strings are accepted; `full_id` and `show_dn` are `bool` again ([#514](https://github.com/opensearch-project/opensearch-rs/pull/514))
 - Changed the supported (CI-tested) OpenSearch versions to 2.19.x and 3.x: every release of the current major plus the latest release of the previous major, re-evaluated at each release. The 2.x client remains the documented fallback for older OpenSearch lines
+- Set edition requirement to 2021⁠ ([#528](https://github.com/opensearch-project/opensearch-rs/pull/528))
 
 ### Fixed
 - Fixed `TransportBuilder` not being `Send` and `Sync` since the middleware types were added: `ClientInitializer` now requires `Send + Sync`, like `RequestInitializer` and `RequestHandler`, so a builder can be held across `.await` in a spawned task again

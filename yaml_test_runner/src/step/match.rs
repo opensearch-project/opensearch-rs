@@ -75,7 +75,7 @@ impl ToTokens for Match {
                         });
                     } else {
                         tokens.append_all(quote! {
-                            crate::assert_regex_match!(json#expr.as_str().unwrap(), #s, true);
+                            crate::assert_regex_match!(json #expr.as_str().unwrap(), #s, true);
                         });
                     }
                 } else {
@@ -90,11 +90,11 @@ impl ToTokens for Match {
                         };
 
                         tokens.append_all(quote! {
-                            crate::assert_match!(json#expr, json!(#t));
+                            crate::assert_match!(json #expr, json!(#t));
                         });
                     } else {
                         tokens.append_all(quote! {
-                            crate::assert_match!(json#expr, json!(#s));
+                            crate::assert_match!(json #expr, json!(#s));
                         })
                     };
                 }
@@ -106,7 +106,7 @@ impl ToTokens for Match {
                         panic!("match on $body with f64");
                     } else {
                         tokens.append_all(quote! {
-                            crate::assert_numeric_match!(json#expr, #f);
+                            crate::assert_numeric_match!(json #expr, #f);
                         });
                     }
                 } else if i.is_i64() {
@@ -115,7 +115,7 @@ impl ToTokens for Match {
                         panic!("match on $body with i64");
                     } else {
                         tokens.append_all(quote! {
-                            crate::assert_numeric_match!(json#expr, #i);
+                            crate::assert_numeric_match!(json #expr, #i);
                         });
                     }
                 } else {
@@ -124,7 +124,7 @@ impl ToTokens for Match {
                         panic!("match on $body with u64");
                     } else {
                         tokens.append_all(quote! {
-                            crate::assert_numeric_match!(json#expr, #i);
+                            crate::assert_numeric_match!(json #expr, #i);
                         });
                     }
                 }
@@ -136,7 +136,7 @@ impl ToTokens for Match {
                     });
                 } else {
                     tokens.append_all(quote! {
-                        crate::assert_null!(json#expr);
+                        crate::assert_null!(json #expr);
                     });
                 }
             }
@@ -145,7 +145,7 @@ impl ToTokens for Match {
                     panic!("match on $body with bool");
                 } else {
                     tokens.append_all(quote! {
-                        crate::assert_match!(json#expr, json!(#b));
+                        crate::assert_match!(json #expr, json!(#b));
                     });
                 }
             }
@@ -158,7 +158,7 @@ impl ToTokens for Match {
                     });
                 } else {
                     tokens.append_all(quote! {
-                        crate::assert_match!(json#expr, json!(#json));
+                        crate::assert_match!(json #expr, json!(#json));
                     });
                 }
             }

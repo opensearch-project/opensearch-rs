@@ -5,7 +5,7 @@ publish = false
 description = "Generates source code for opensearch package, from the OpenSearch REST API specs"
 repository = "https://github.com/opensearch-project/opensearch-rs"
 authors = ["Elastic and Contributors", "OpenSearch Contributors"]
-edition = "2018"
+edition = "2021"
 license = "Apache-2.0"
 
 [dependencies]

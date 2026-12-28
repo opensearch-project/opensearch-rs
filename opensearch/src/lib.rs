@@ -84,7 +84,7 @@
 //!
 //! ```toml,no_run
 //! [dependencies]
-//! opensearch = "3.0.0"
+//! opensearch = "4.0.0"
 //! ```
 //! The following _optional_ dependencies may also be useful to create requests and read responses
 //!
@@ -419,7 +419,7 @@
 //!
 //! ```toml,no_run
 //! [dependencies]
-//! opensearch = { version = "3.0.0", features = ["aws-auth"] }
+//! opensearch = { version = "4.0.0", features = ["aws-auth"] }
 //! aws-config = "1"
 //! ```
 //!

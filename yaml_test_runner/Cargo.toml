@@ -1,6 +1,6 @@
 [package]
 name = "yaml_test_runner"
-version = "3.0.0"
+version = "4.0.0"
 publish = false
 edition = "2021"
 authors = ["Elastic and Contributors", "OpenSearch Contributors"]

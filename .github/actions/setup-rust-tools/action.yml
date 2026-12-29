@@ -12,6 +12,8 @@ runs:
 
     - name: Install cargo-make
       uses: davidB/rust-cargo-make@d8952235ddd22b65d7c6b9194d4dbd58c3ffc48a
+      with:
+        version: '0.37.24'
 
     - name: Cargo Cache
       uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
